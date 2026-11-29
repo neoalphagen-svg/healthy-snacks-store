@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="products-section">
+    <h1>Complete Your Order 🛍️</h1>
+    <p class="subtitle">Please enter your delivery details.</p>
+
+    <form action="/place-order" method="POST" class="product-card checkout-form">
+
+        <label>Your Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="phone" placeholder="Enter mobile number" required>
+
+        <label>Delivery Address</label>
+        <textarea name="address" placeholder="House number, street, city, PIN code" required></textarea>
+
+        <button type="submit" class="btn">Continue to WhatsApp</button>
+
+    </form>
+</section>
+
+{% endblock %}
