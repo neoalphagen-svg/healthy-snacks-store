@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="tagline">🌿 HEALTHY • TASTY • NATURAL</p>
+    <h1>Snack Smart.<br>Live Better.</h1>
+    <p>Discover delicious snacks for a healthier lifestyle.</p>
+    <a href="#products" class="btn">Explore Snacks</a>
+</section>
+
+<section class="products-section" id="products">
+    <h2>Our Best Sellers</h2>
+    <p class="subtitle">Healthy choices, delicious moments.</p>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image">{{ product.emoji }}</div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.desc }}</p>
+            <div class="price">₹{{ product.price }}</div>
+
+            <form action="/add-to-cart/{{ product.id }}" method="POST">
+                <button class="btn" type="submit">Add to Cart</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
